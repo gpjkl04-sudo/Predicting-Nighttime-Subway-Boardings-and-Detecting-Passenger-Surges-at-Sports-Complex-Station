@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.joblib
+node_modules/
+dist/source.zip
+dist/server/
+dist/.openai/
+dist/next_night_standalone.html
+final/base/output/*
+!final/base/output/daily_fixed.csv
+!final/base/output/daily_rolling.csv
