@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "source": "KBO 공식 일정",
+  "source_url": "https://www.koreabaseball.com/Schedule/Schedule.aspx",
+  "collected_at": "2026-12-10T17:53:08.479Z",
+  "basis": "collection_time_not_fixed_22_snapshot",
+  "status": "ok",
+  "games": [],
+  "month_rows": 0,
+  "message": "등록된 잠실 경기 없음"
+}
