@@ -1,7 +1,7 @@
 """Plot schedule permutation importance from the M0 report or a results CSV.
 
 With no CSV, show the published M0 mean from KBO_G3_Final_M0(1).pdf, page 8.
-For the 30 M0 repetitions, pass the results CSV with --m0.
+For the 30 M0 repetitions, pass permutation_M0.csv from feature/g3-data with --m0.
 A CSV without --m0 retains the original schedule permutation plot.
 """
 
@@ -18,7 +18,7 @@ import pandas as pd
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv", type=Path, nargs="?", help="CSV with repeat and mae_increase columns")
+    parser.add_argument("csv", type=Path, nargs="?", help="permutation_M0.csv with --m0, or a repeat/mae_increase CSV")
     parser.add_argument("--m0", action="store_true", help="Validate and plot the 30 M0 repetitions")
     parser.add_argument("--output", type=Path, default=Path("schedule_importance_2025.png"))
     args = parser.parse_args()
@@ -31,7 +31,15 @@ def main():
         ax.set_title("M0 | 2025 within-month schedule shuffle")
     else:
         try:
-            results = pd.read_csv(args.csv).sort_values("repeat")
+            results = pd.read_csv(args.csv)
+            if args.m0 and {"year", "group", "iteration", "MAE_delta"}.issubset(results.columns):
+                selected = results.loc[
+                    (results["year"] == 2025) & (results["group"] == "KBO"),
+                    ["iteration", "MAE_delta"],
+                ]
+                results = selected.rename(columns={"iteration": "repeat", "MAE_delta": "mae_increase"})
+                results["repeat"] = pd.to_numeric(results["repeat"]) + 1
+            results = results.sort_values("repeat")
             increase = pd.to_numeric(results["mae_increase"])
         except (OSError, KeyError, ValueError) as exc:
             parser.error(str(exc))
@@ -43,7 +51,7 @@ def main():
             parser.error("M0 requires repetitions 1–30 and a rounded mean of 1,964.")
         ax.bar(results["repeat"], increase, color="#087E82")
         ax.axhline(increase.mean(), color="#364152", linestyle="--",
-                   label=f"Mean MAE increase: {increase.mean():,.0f}")
+                   label=f"Mean MAE increase: {increase.mean():,.3f}")
         title = "M0 | 2025 within-month schedule shuffle" if args.m0 else "2025 | Schedule shuffle"
         ax.set(title=title, xlabel="Shuffle repetition")
         ax.legend()
