@@ -17,25 +17,25 @@ tr.selected-forecast{background:#f0f6ff}.selected-forecast td{font-weight:600}#f
 <main class="wrap study"><h1>종합운동장역 야간 승차 예측 연구 결과</h1>
 <p>2호선 · 20~24시 승차 합계 · 전날 22시 기준 · 요일별 급증 기준의 0.9배 초과 시 경보</p>
 <h2>2025년 모델 비교</h2><section id="comp"></section>
-<p>B는 달력과 KBO 일정을 사용합니다. 과거 실적을 추가한 D보다 급증을 하루 덜 포착했고 오경보를 10일 줄였습니다. 2025년은 모델 선택에 사용한 기간입니다.</p>
+<p>최종 M0는 달력과 KBO 일정을 사용합니다. 기존 B1보다 급증을 4일 더 포착했고 오경보는 1일 줄었습니다. 2025년은 모델 선택에 사용한 기간입니다.</p>
 <h2>기간별 예측과 오류</h2>
-<label>모델 <select id="model"><option value="4">B · 달력 + KBO</option><option value="5">D · 달력 + KBO + 이력</option><option value="6">B · 랜덤포레스트</option><option value="7">A · 달력</option><option value="8">C · 달력 + 이력</option><option value="9">달력 릿지</option></select></label>
+<label>모델 <select id="model"><option value="4">M0 · 달력 + KBO</option><option value="5">D · 달력 + KBO + 이력</option><option value="6">B · 랜덤포레스트</option><option value="7">A · 달력</option><option value="8">C · 달력 + 이력</option><option value="9">달력 릿지</option><option value="10">B1 · 기존 웹 모델</option></select></label>
 <label>기간 <select id="yr"><option value="2023">2023 하반기 순차 검증</option><option value="2024">2024 순차 검증</option><option value="2025" selected>2025 검증</option><option value="2026">2026 상반기 잠정</option></select></label>
 <label>월 <select id="month"><option value="">전체</option></select></label>
 <section id="summaryTable"></section>
-<p>2023~2024년은 각 구간 이전 자료로 학습했습니다. 2024년은 12월 30일까지입니다. 2025년부터는 2023.01.01~2024.12.30에 학습한 모델을 고정했습니다. 2026년은 집계 기준을 확인 중입니다.</p>
+<p>2023~2024년은 각 구간 이전 자료로 학습했습니다. 2024년은 12월 30일까지입니다. 2025년부터는 2023.01.01~2024.12.30에 학습한 모델을 고정했습니다. 2026년 상반기는 이전 분석에서도 확인한 잠정 평가 기간입니다. 하반기는 야간 실측치가 없어 독립 검증하지 못했습니다.</p>
 <label>판정 <select id="filter"><option value="">전체</option><option>포착</option><option>오경보</option><option>놓침</option><option>정상</option></select></label><span id="total"></span>
-<section id="detail"></section><p>날짜 링크는 해당 날짜의 최종 B 모델 화면을 엽니다. 표의 인원은 명 단위로 반올림했습니다.</p>
-<h2>분석 자료</h2><p><a href="data/전체판정.csv" download>546일 판정</a>　<a href="data/오경보와_놓침_60일.csv" download>오류 60일</a>　<a href="data/metrics.csv" download>모델 비교</a>　<a href="data/perm.csv" download>순열 중요도</a></p>
-</main><script src="study.js?v=B45"></script><script>
+<section id="detail"></section><p>날짜 링크는 해당 날짜의 최종 M0 모델 화면을 엽니다. 표의 인원은 명 단위로 반올림했습니다.</p>
+<h2>분석 자료</h2><p><a href="data/전체판정.csv" download>546일 판정</a>　<a href="data/오경보와_놓침_54일.csv" download>오류 54일</a>　<a href="data/metrics.csv" download>모델 비교</a>　<a href="data/perm.csv" download>M0 순열 중요도</a></p>
+</main><script src="study.js?v=M0-44"></script><script>
 const el=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('ko-KR')
-function table(id,head,rows){el(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]==='B · 최종'?'chosen':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';el(id).scrollTop=0}
+function table(id,head,rows){el(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]==='M0 · 최종'?'chosen':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';el(id).scrollTop=0}
 const head=['모델','일수','포착','오경보','놓침','재현율','정밀도','F1','MAE']
 function result(r,k){return r[k]>r[3]*.9?r[2]>r[3]?'포착':'오경보':r[2]>r[3]?'놓침':'정상'}
 function metrics(rows,k,name){const count=x=>rows.filter(r=>result(r,k)===x).length,t=count('포착'),f=count('오경보'),n=count('놓침'),pct=v=>v?(100*t/v).toFixed(2)+'%':'—'
 return [name,rows.length,t,f,n,pct(t+n),pct(t+f),2*t+f+n?(2*t/(2*t+f+n)).toFixed(3):'—',rows.length?fmt(rows.reduce((s,r)=>s+Math.abs(r[2]-r[k]),0)/rows.length):'—']}
 const y=STUDY.filter(r=>r[0].startsWith('2025'))
-table('comp',head,['B · 최종','D · 비교','B · 랜덤포레스트','A · 달력','C · 달력과 이력','달력 릿지'].map((s,i)=>metrics(y,i+4,s)))
+table('comp',head,['M0 · 최종','D · 비교','B · 랜덤포레스트','A · 달력','C · 달력과 이력','달력 릿지','B1 · 기존 웹 모델'].map((s,i)=>metrics(y,i+4,s)))
 function update(){let k=+el('model').value,rows=STUDY.filter(r=>r[0].startsWith(el('yr').value+'-'+el('month').value))
 table('summaryTable',head,[metrics(rows,k,el('model').selectedOptions[0].text)])
 rows=rows.filter(r=>!el('filter').value||result(r,k)===el('filter').value);el('total').textContent=rows.length+'일'
