@@ -1,0 +1,13 @@
+{
+ "target":"2호선 종합운동장역 20~24시 승차 합계, 전날 22시 KST 예측",
+ "train_end":"2024-12-30",
+ "validation":"2025-01-01 to 2025-12-31",
+ "retrospective_check":"2026-01-01 to 2026-06-30",
+ "scope":"Previously inspected data. No hyperparameter search. Models, preprocessing and surge thresholds frozen after fitting through 2024-12-30. Only lagged inputs update.",
+ "alarm_multiplier":0.9,
+ "sensitivity_multiplier":1.0,
+ "weekday_quantile":0.9,
+ "selection":"이번 비교의 제안 기준. 2025년 배율 0.9에서 재현율 60% 이상, 달력 기준선보다 MAE 5% 이상 개선한 후보 중 F1 최대, 동률이면 MAE 최소. 없으면 보류. 2026년은 선택에 사용하지 않음. 기존 결과를 본 뒤 정한 회고적 기준.",
+ "RF":{"n_estimators":300,"max_depth":6,"min_samples_leaf":5,"random_state":42,"n_jobs":1,"criterion":"squared_error"},
+ "HGB":{"max_iter":200,"max_leaf_nodes":15,"min_samples_leaf":15,"l2_regularization":10,"learning_rate":0.05,"early_stopping":false,"random_state":42,"quantile":0.75,"loss":"quantile"}
+}
