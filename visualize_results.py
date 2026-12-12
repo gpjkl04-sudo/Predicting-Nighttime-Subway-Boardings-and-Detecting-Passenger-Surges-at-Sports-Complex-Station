@@ -1,4 +1,4 @@
-"""Plot the 2025 matched A1/B1 comparison from KBO_Final.pdf, page 6.
+"""Plot the 2025 matched A1/B1 comparison from KBO_G3_Final_M0(1).pdf, page 5.
 
 Usage: python visualize_results.py --output kbo_schedule_mae.png
 Requires matplotlib. The inputs are the published, rounded MAE values.
@@ -35,7 +35,7 @@ def main():
     ax.set_xlabel("Mean absolute error (passengers per night)")
     ax.set_title(
         f"KBO schedule features reduced MAE by {reduction_percent:.1f}%\n"
-        f"2025 comparison | Same HGB settings | {reduction:,} fewer passengers of MAE",
+        f"2025 | A1 vs B1 | Same HGB Q75 settings",
         loc="left",
     )
     ax.spines[["top", "right", "left"]].set_visible(False)
