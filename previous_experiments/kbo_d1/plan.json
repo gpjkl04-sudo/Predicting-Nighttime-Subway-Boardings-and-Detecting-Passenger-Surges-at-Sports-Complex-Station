@@ -1,0 +1,11 @@
+{
+ "design":"Retrospective D+1 followup. Base model and outcomes previously inspected. No change to live service.",
+ "fit":"2023-01-01 through 2024-12-30; 2024 guard folds use 2023-12-30 and 2024-06-29 cutoffs.",
+ "primary":"Retain full 54-input q75 HGB. Try one subgroup threshold change at a time. Selection uses 2025 only, guarded by 2024 chronological folds. Never choose on 2026.",
+ "changes":["전체","경기 없음","경기 있음","18시 이전 경기만","18시 이후 경기 포함","주말","평일"],
+ "grid_percent":[91,92,93,94,95,96,97,98,99,100],
+ "support":"Two extra confirmation rules require count+time HGB (no teams) above .90 when full model does not clear .95 or 1.00.",
+ "selection":"0 or 1 lost true positive allowed per year separately, recall >=60%, 2024 FP not increased, 2025 FP strictly reduced. Rank by 2025 FP, 2024 FP, total lost TP, simplicity, smaller threshold, name. If no candidate keep .90. Primary zero-loss, one-loss secondary. For future adoption also check replication for selected rule on 2026 H1.",
+ "ablation":"Same q75 booster retrained for each feature set. Compare calendar+history / add count / time / team plus leave-group-out, fixed .90. No ablation candidate selected for deployment.",
+ "uncertainty":"Paired moving blocks 7 days, circular, 3000 draws, random seed 42, fixed predictions only."
+}
