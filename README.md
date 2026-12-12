@@ -39,6 +39,12 @@
 
 1.00에서 0.90으로 경보선을 낮추면 급증을 17일 더 포착하고 오경보가 13일 늘어난다. 경보 배율은 승차 인원 예측값 자체에 영향을 주지 않는다. 배율 비교는 사후 분석이며 2026년 결과를 보고 설정을 변경하지 않았다.
 
+## 경기 일정 정보의 기여도와 한계
+
+2025년 자료에서 같은 달 안의 KBO 일정 정보를 날짜 간에 섞고 M0의 예측 오차를 다시 계산했다. [30회 반복 결과](data_processing/outputs/permutation_M0.csv)에서 MAE는 평균 **1,964명 증가**했다. 이 실험은 학습된 M0가 일정 정보에 얼마나 의존하는지 보여 준다. 위의 32.3%는 입력을 바꿔 각각 학습한 A1과 B1의 비교이므로 두 수치의 의미가 다르다.
+
+[시작 시각 집계](data_processing/final_data/time_estimates.csv)에서 2023년부터 2026년 상반기까지 경기 예정일 551일 중 528일(95.83%)에 규정으로 추정한 시작 시각이 하나 이상 포함됐다. 하루에 두 경기가 있어도 하루로 센다. 실제 시각과의 오차율은 이 집계로 알 수 없다. M0는 시작 시간대를 입력으로 쓰므로 추정한 시간대가 다르면 예측도 달라질 수 있다.
+
 ## 실행 방법
 
 ### 저장된 모델로 웹 실행
@@ -67,12 +73,37 @@ python -X utf8 final/base/compare.py
 python -X utf8 final/run.py
 python -X utf8 final/errors.py
 python -X utf8 final/check_research.py
+python -X utf8 final/m0_diagnostics.py
 python -X utf8 final/export.py
 npm test
 python -X utf8 scripts/package_release.py
 ~~~
 
-단독 실행 파일은 `modeling/dist/next_night_standalone.html`이다. 서버로 보려면 위의 웹 빌드와 실행 명령을 다시 사용한다. [학습 코드](modeling/final/)는 선정된 조합을 재현한다. 팀의 전체 78개 후보 비교 절차는 [데이터 처리 브랜치의 실행 안내](https://github.com/gpjkl04-sudo/Predicting-Nighttime-Subway-Boardings-and-Detecting-Passenger-Surges-at-Sports-Complex-Station/tree/feature/g3-data/data_processing)에 정리되어 있다.
+단독 실행 파일은 `modeling/dist/next_night_standalone.html`이다. 서버로 보려면 위의 웹 빌드와 실행 명령을 다시 사용한다. [학습 코드](modeling/final/)는 선정된 조합을 재현한다. 팀의 전체 78개 후보 비교 절차는 [데이터 처리 및 실험 실행 안내](data_processing/README.md)에 정리되어 있다.
+
+### 보고서 그래프 재생성
+
+저장소 최상위 폴더에서 실행한다. 앞 단계에서 `modeling`으로 이동했다면 `cd ..`로 돌아온다. PNG 파일은 현재 폴더에 생성된다.
+
+~~~sh
+python -m pip install "matplotlib>=3.6" pandas numpy
+python visualize_results.py --output kbo_schedule_mae.png
+python plot_m0_first_half_comparison.py --output m0_first_half_comparison.png
+python plot_schedule_importance.py --output schedule_importance_2025.png
+~~~
+
+첫 두 그래프는 보고서에 기록한 A1·B1의 평균 절대 오차와 M0의 상반기 포착·놓침·오경보 일수를 사용한다. 세 번째 그래프는 기본 실행 시 보고서의 반올림한 평균 증가량만 표시한다.
+
+### 저장된 자료로 30회 결과와 시각 추정 비율 확인
+
+시각화에 사용한 환경과 폴더에서 다음 명령을 실행한다. [시각 추정 비율 집계 코드](data_processing/final_data/time_estimates.py)는 1,277일의 날짜 누락과 중복을 검사한 뒤 연도별 비율을 다시 계산한다.
+
+~~~sh
+python -X utf8 data_processing/final_data/time_estimates.py
+python plot_schedule_importance.py data_processing/outputs/permutation_M0.csv --m0 --output m0_schedule_30.png
+~~~
+
+첫 명령은 `data_processing/final_data/time_estimates.csv`를 갱신한다. 마지막 명령은 저장된 2025년 KBO 순열 실험 30회의 개별 증가량과 평균을 그린다. 이때 입력 파일은 `permutation_M0.csv`이며, `modeling/final/out/perm_raw.csv`는 별도 실험의 결과라 열 구성이 다르다.
 
 ## 검증 범위와 한계
 
