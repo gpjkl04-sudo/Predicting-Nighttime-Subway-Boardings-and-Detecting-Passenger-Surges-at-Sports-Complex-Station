@@ -1,0 +1,1 @@
+{"name":"jonghap-b-hgb","private":true,"scripts":{"test":"node tests/final.cjs && node tests/schedule.test.mjs","dev":"node scripts/dev.mjs","build":"python3 final/run.py && python3 final/errors.py && python3 final/export.py && npm test && python3 scripts/package_release.py && python3 scripts/build_worker.py"}}
