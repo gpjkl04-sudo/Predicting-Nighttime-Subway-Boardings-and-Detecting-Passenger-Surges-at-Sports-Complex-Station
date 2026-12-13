@@ -2,7 +2,7 @@
 
 전날 22시를 기준으로 다음 날 서울 지하철 2호선 종합운동장역의 20~24시 승차 인원을 예측한다. 잠실 경기 일정을 추가하면 달력 정보만 사용할 때보다 예측 오차가 얼마나 줄어드는지 분석했다.
 
-[예측 웹사이트](https://jonghap-night-boarding-results.gpjkl04.chatgpt.site/) · [모델 학습 및 웹 빌드](modeling/README.md) · [날짜별 예측](modeling/final/out/daily.csv) · [모델별 성능표](modeling/final/research_check/metrics.csv)
+[재현 검증 결과와 그래프 4개](verification/m0/README.md) · [예측 웹사이트](https://jonghap-night-boarding-results.gpjkl04.chatgpt.site/) · [모델 학습 및 웹 빌드](modeling/README.md) · [날짜별 예측](modeling/final/out/daily.csv) · [모델별 성능표](modeling/final/research_check/metrics.csv)
 
 ## 최종 실험 결과
 
